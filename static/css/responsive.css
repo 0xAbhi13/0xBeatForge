@@ -1,0 +1,31 @@
+/* 0xBeatForge — responsive.css — Built by Abhishek Jadhav (0xAbhi13)
+   Kept separate per spec; complements style.css. Mobile-first tweaks. */
+@media (max-width:1100px){
+  .stage{grid-template-columns:1fr}
+  .composition{grid-template-columns:1fr; gap:14px}
+  .composition__right{align-items:flex-start; text-align:left}
+  .hook-grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+}
+@media (max-width:760px){
+  .topbar{padding:10px 12px}
+  .transport{gap:8px; padding:5px}
+  .bpm-wrap,.beat-wrap{min-width:56px}
+  #masterVol{width:64px}
+  .topbar__right .ghost-btn{padding:7px 10px; font-size:10px}
+  .hero{padding-top:76px}
+  .hero__title{font-size:clamp(44px, 14vw, 92px)}
+  .seq-row{grid-template-columns:1fr}
+  .layer{grid-template-columns:1fr}
+  .layer__vol{margin-left:0; width:100%}
+  .layer__vol input{flex:1}
+  .layer__controls{min-width:0}
+  .stage__viz{min-height:340px}
+  #viz{height:300px}
+  .hook-grid{grid-template-columns:1fr}
+  .site-footer__inner{flex-direction:column; align-items:center; text-align:center}
+}
+@media (max-width:480px){
+  .transport{border-radius:18px}
+  .master-vol{display:none}
+  .logo__sub{display:none}
+}

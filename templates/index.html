@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>0xBeatForge — Forge the beat. Layer the sound. Make it hit.</title>
+<meta name="description" content="0xBeatForge by Abhishek Jadhav (0xAbhi13) — cinematic, interactive beat-by-beat music creation. Start with one beat. Build the whole track.">
+<meta name="author" content="Abhishek Jadhav (0xAbhi13)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+<link rel="stylesheet" href="/static/css/responsive.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="ambient" aria-hidden="true">
+  <div class="blob blob--1"></div>
+  <div class="blob blob--2"></div>
+  <div class="blob blob--3"></div>
+</div>
+
+<header class="topbar" id="topbar">
+  <div class="topbar__left">
+    <span class="logo">0xBeatForge<span class="logo__dot">●</span></span>
+    <span class="logo__sub">EXPERIMENTAL INSTRUMENT — 0x01 · Created by 0xAbhi13</span>
+  </div>
+  <div class="topbar__center" id="transportCenter">
+    <div class="transport">
+      <button class="icon-btn" id="btnPlay" aria-label="Play / Pause"><span class="ico-play"></span></button>
+      <button class="icon-btn" id="btnStop" aria-label="Stop"><span class="ico-stop"></span></button>
+      <div class="transport__divider"></div>
+      <div class="bpm-wrap">
+        <span class="label-xs">BPM</span>
+        <div class="bpm-ctrl">
+          <button id="bpmMinus" class="bpm-btn" aria-label="Decrease BPM">−</button>
+          <span id="bpmDisplay" class="bpm-val">120</span>
+          <button id="bpmPlus" class="bpm-btn" aria-label="Increase BPM">+</button>
+        </div>
+      </div>
+      <div class="beat-wrap">
+        <span class="label-xs">BAR · BEAT</span>
+        <span id="beatDisplay" class="beat-val">1 · 1</span>
+      </div>
+      <div class="master-vol">
+        <span class="label-xs">MASTER</span>
+        <input id="masterVol" type="range" min="0" max="100" value="85" aria-label="Master volume">
+      </div>
+    </div>
+  </div>
+  <div class="topbar__right">
+    <button class="ghost-btn" id="btnSave">SAVE</button>
+    <button class="ghost-btn" id="btnLoad">LOAD</button>
+    <button class="ghost-btn ghost-btn--muted" id="btnReset">RESET</button>
+  </div>
+</header>
+
+<!-- HERO / LANDING -->
+<section class="hero" id="hero">
+  <div class="hero__inner">
+    <div class="hero__eyebrow">CINEMATIC · BEAT · LAB — 0xBeatForge</div>
+    <h1 class="hero__title">
+      <span class="t-line"><span>0xBeat</span></span>
+      <span class="t-line t-line--spark"><span>Forge</span></span>
+    </h1>
+    <p class="hero__subtitle">Forge the beat. Layer the sound.<br>Make it hit.</p>
+    <p class="hero__alt">Start with one beat. Build the whole track.</p>
+
+    <button class="cta cta--forge" id="btnStartForge" data-legacy="btnStartSpark" type="button" aria-label="Start Forging — enter the forge">
+      <span class="cta__circle" aria-hidden="true"></span>
+      <span class="cta__label">START FORGING</span>
+      <span class="cta__arrow" aria-hidden="true">↗</span>
+    </button>
+    <div class="hero__creator">Created by <strong>0xAbhi13</strong> — Abhishek Jadhav</div>
+
+    <div class="hero__meta">
+      <span>NO API KEYS · WORKS OFFLINE · WEB AUDIO · VANILLA JS</span>
+      <span class="hero__hint">◐ Tap or press <kbd>Space</kbd> to start the pulse</span>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>0xBeatForge — FORGE THE BEAT — LAYER THE SOUND — MAKE IT HIT — EMPTY → FIRST BEAT → LOOP → ENERGY → BANGER — </span>
+      <span>0xBeatForge — FORGE THE BEAT — LAYER THE SOUND — MAKE IT HIT — EMPTY → FIRST BEAT → LOOP → ENERGY → BANGER — </span>
+    </div>
+  </div>
+</section>
+
+<div class="prompt" id="prompt" role="status" aria-live="polite">
+  <span class="prompt__line"></span>
+  <span class="prompt__sub"></span>
+</div>
+
+<main class="app" id="app" aria-hidden="true">
+
+  <section class="composition" id="composition">
+    <div class="composition__left">
+      <div class="comp-label">LIVE FORGE</div>
+      <div class="comp-status" id="compStatus">
+        <span class="status-dot"></span>
+        <span id="statusText">IDLE — PRESS PLAY</span>
+      </div>
+    </div>
+    <div class="composition__center">
+      <div class="meter">
+        <div class="meter__fill" id="meterFill"></div>
+        <div class="meter__ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="meter__labels"><span>0</span><span>4</span><span>8</span><span>12</span><span>16</span></div>
+    </div>
+    <div class="composition__right">
+      <div class="intensity">
+        <span class="label-xs">INTENSITY</span>
+        <div class="intensity__bar"><div id="intensityFill"></div></div>
+      </div>
+      <button class="icon-btn icon-btn--small" id="btnSoloClear" title="Clear solos">SOLO ×</button>
+    </div>
+  </section>
+
+  <section class="stage">
+    <div class="stage__viz">
+      <canvas id="viz" width="800" height="800" aria-label="Audio visualizer"></canvas>
+      <div class="viz-center">
+        <div class="viz-ring"></div>
+        <div class="viz-pulse" id="vizPulse"></div>
+        <div class="viz-text">
+          <span id="vizBpm" class="viz-bpm">120</span>
+          <span class="viz-unit">BPM</span>
+        </div>
+      </div>
+      <div class="viz-footer">
+        <span class="label-xs">CANVAS · ANALYSER · PARTICLES</span>
+        <div class="viz-actions">
+          <label class="toggle"><input type="checkbox" id="fxFilter" checked><span> FILTER</span></label>
+          <label class="toggle"><input type="checkbox" id="fxReverb"><span> SPACE</span></label>
+          <label class="toggle"><input type="checkbox" id="fxDelay"><span> ECHO</span></label>
+        </div>
+      </div>
+    </div>
+    <div class="stage__seq">
+      <div class="seq-header">
+        <h2>FORGE GRID <span>16-STEP · 4/4</span></h2>
+        <div class="seq-legend">
+          <span class="legend legend--active">● active</span>
+          <span class="legend">○ idle</span>
+          <span class="legend legend--playhead">▸ playhead</span>
+        </div>
+      </div>
+      <div id="sequencer" class="sequencer" role="grid" aria-label="16-step sequencer"></div>
+      <div class="seq-footer">
+        <button class="text-btn" id="btnRandomize">RANDOMIZE PATTERN</button>
+        <button class="text-btn" id="btnClearPattern">CLEAR</button>
+        <span class="seq-hint">Click steps to toggle · Drag to paint</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="hook-bank" id="hookBank">
+    <div class="hook-bank__head">
+      <div>
+        <h3>HOOK BANK — MORE HOOKS <span style="font:11px JetBrains Mono; color:var(--muted); margin-left:8px; letter-spacing:.12em">8 PRESETS · ONE-CLICK DROP</span></h3>
+        <p>5 hook layers: <b style="color:#FF4D6A">LEAD</b> · <b style="color:#00FFC2">ARP</b> · <b style="color:#A78BFA">PAD</b> · <b style="color:#FFB800">PLUCK</b> · <b style="color:#00D4FF">VOCAL CHOP</b>. Click any hook to load its 16-step pattern, BPM and layers instantly — then tweak in the sequencer below. Mix hooks (e.g. NEON + AFTERGLOW) for verse → chorus.</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap">
+        <button class="ghost-btn" id="btnRandomHook">RANDOM HOOK</button>
+        <button class="ghost-btn ghost-btn--muted" id="btnClearHooks">CLEAR HOOKS</button>
+      </div>
+    </div>
+    <div class="hook-grid" id="hookGrid"></div>
+    <div class="hook-bank__footer">
+      <span class="muted" id="hookTip">Tip: Layer NEON + AFTERGLOW for a verse → chorus.</span>
+      <button class="text-btn" id="btnSaveHookAs">SAVE HOOK AS COMPOSITION</button>
+    </div>
+  </section>
+
+  <section class="layers" id="layers" aria-label="Sound layers"></section>
+
+  <section class="banger" id="banger" aria-hidden="true">
+    <div class="banger__inner">
+      <div class="banger__eyebrow">THE FORGE IS ALIVE</div>
+      <h2 class="banger__title">BANGER<br>COMPLETE.</h2>
+      <div class="banger__stats" id="bangerStats"></div>
+      <div class="banger__actions">
+        <button class="cta cta--small" id="btnReplay">REPLAY</button>
+        <button class="ghost-btn" id="btnBangerReset">RESET</button>
+        <button class="ghost-btn" id="btnSaveBanger">SAVE COMPOSITION</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="library" id="myStoreShelf">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <h3>MY MUSIC STORE <span id="shelfCount">0 SAVES · SQLite + localStorage</span></h3>
+      <div style="display:flex;gap:8px">
+        <button class="ghost-btn ghost-btn--small" id="btnShelfLoad">OPEN STORE</button>
+        <button class="ghost-btn ghost-btn--small ghost-btn--muted" id="btnShelfRefresh">REFRESH</button>
+      </div>
+    </div>
+    <p style="margin:10px 0 0">Your compositions are persisted at <code>data/database.sqlite</code> (and legacy <code>muse_spark.db</code>) and mirrored in <code>localStorage</code> so 0xBeatForge works offline. Each save stores name, BPM, patterns, layers, volumes, FX, plus time info: loop duration, bar position, and a custom time label (e.g. “00:42 — drop”). Click <strong>SAVE</strong> in the top bar, then <strong>Capture Current Time</strong> to freeze the exact bar/beat you’re hearing.</p>
+    <div id="shelfList" class="shelf-list" style="margin-top:14px; display:flex; gap:10px; overflow:auto; padding-bottom:6px"></div>
+    <div class="lib-tags" style="margin-top:14px"><span>DRUMS</span><span>PERC</span><span>BASS</span><span>SYNTH</span><span>FX</span><span>HOOKS</span></div>
+  </section>
+
+  <section class="library">
+    <h3>SOUND LIBRARY <span>BUILT-IN · SYNTHESIZED · NO SAMPLES NEEDED</span></h3>
+    <p>All sounds are synthesized in real time via Web Audio (AudioBuffer, GainNode, BiquadFilterNode, DelayNode, StereoPannerNode). No external samples, no API keys. Drums are shaped oscillators + noise, bass is filtered sine/triangle, synth is detuned saw, FX is bit-crushed noise. Five hook layers (Lead/Arp/Pad/Pluck/Vocal) expand the palette. Files live at <code>/static/audio/drums|percussion|bass|synth|fx</code> — drop WAVs there to extend.</p>
+    <div class="lib-tags"><span>DRUMS</span><span>PERC</span><span>BASS</span><span>SYNTH</span><span>FX</span><span>HOOKS</span></div>
+  </section>
+
+  <section class="library" id="about">
+    <h3>ABOUT — 0xBeatForge <span>Created by Abhishek Jadhav (0xAbhi13)</span></h3>
+    <p><strong>Project:</strong> 0xBeatForge · <strong>Creator:</strong> Abhishek Jadhav · <strong>GitHub:</strong> 0xAbhi13 · <strong>Tagline:</strong> Forge the beat. Layer the sound. Make it hit. · <strong>Alt:</strong> Start with one beat. Build the whole track.</p>
+    <p>0xBeatForge is a layer-by-layer web beat creation experience. Kick → Snare → Hi-Hat → Perc → Bass → Melody → FX → Full Track. Each new layer loops with the previous ones until the forge becomes a banger.</p>
+    <p style="font:11px JetBrains Mono; color:var(--muted); margin-top:8px">Vanilla JS · Web Audio API · Canvas · GSAP · Flask + SQLite · No frameworks · No API keys · Works locally.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>0xBeatForge — Built &amp; designed by <strong>Abhishek Jadhav (0xAbhi13)</strong></span>
+    <span>Forge the beat. Layer the sound. Make it hit.</span>
+  </div>
+</footer>
+
+<dialog id="saveDialog" class="dialog">
+  <form method="dialog" class="dialog__inner" id="saveForm">
+    <h3>SAVE COMPOSITION — WITH TIME</h3>
+    <label>Project name
+      <input id="saveName" type="text" maxlength="60" placeholder="My Forge 001" required>
+    </label>
+    <div class="save-meta" id="saveMeta">
+      <div class="save-meta__row">
+        <div class="save-kv"><span>BPM</span><strong id="saveBpm">120</strong></div>
+        <div class="save-kv"><span>LAYERS</span><strong id="saveLayers">kick</strong></div>
+        <div class="save-kv"><span>LOOP</span><strong id="saveDuration">00:02</strong></div>
+        <div class="save-kv"><span>AT</span><strong id="saveBarBeat">1 · 1</strong></div>
+      </div>
+      <div class="save-meta__row save-meta__row--time">
+        <label class="save-time-label">Saved time / label
+          <input id="saveTimeLabel" type="text" maxlength="40" placeholder="e.g. 00:42 or My intro  -  Verse">
+        </label>
+        <button type="button" class="ghost-btn ghost-btn--small" id="btnCaptureTime">CAPTURE CURRENT TIME</button>
+      </div>
+      <div class="save-meta__row save-meta__row--time">
+        <label class="save-time-label">Bar position to save
+          <input id="saveBarPos" type="number" min="1" max="9999" value="1" style="max-width:110px">
+        </label>
+        <label class="save-time-label">Duration (sec)
+          <input id="saveDurationSec" type="number" min="0.5" max="600" step="0.1" value="2.0" style="max-width:110px">
+        </label>
+        <span class="dialog__hint" style="align-self:center">Bar = where playback will resume. Duration = loop length (4 beats at current BPM).</span>
+      </div>
+    </div>
+    <div class="dialog__row">
+      <button type="submit" class="cta cta--small">SAVE WITH TIME</button>
+      <button type="button" class="ghost-btn" id="btnCloseSave">CANCEL</button>
+    </div>
+    <p class="dialog__hint">Stored in <code>data/database.sqlite</code> (SQLite) + <code>localStorage:0xBeatForge:list</code>. Works offline. Tip: use Capture Current Time.</p>
+  </form>
+</dialog>
+
+<dialog id="loadDialog" class="dialog">
+  <div class="dialog__inner dialog__inner--wide">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+      <h3>MY MUSIC STORE — LOAD COMPOSITION</h3>
+      <span class="label-xs" id="storePath" title="Where your music lives">SQLite + localStorage</span>
+    </div>
+    <p class="dialog__hint" style="margin:0 0 12px">Your saves live in <code>data/database.sqlite</code> and in the browser. Each card shows BPM, layers, loop duration, saved time label, and wall-clock time. Click LOAD to restore.</p>
+    <div style="display:flex;gap:8px;margin-bottom:12px">
+      <input id="loadSearch" type="text" placeholder="Search by name, BPM, layers or time…" style="flex:1; background:#0E0E11; border:1px solid var(--line2); border-radius:12px; padding:10px 12px; color:var(--text); font-family:Instrument Sans,sans-serif">
+      <button class="ghost-btn" id="btnRefreshStore">REFRESH</button>
+    </div>
+    <div id="loadList" class="load-list"><span class="muted">Loading…</span></div>
+    <div class="dialog__row">
+      <button type="button" class="ghost-btn" id="btnCloseLoad">CLOSE</button>
+      <button type="button" class="ghost-btn ghost-btn--muted" id="btnClearLocal">CLEAR LOCAL CACHE</button>
+    </div>
+  </div>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script type="module" src="/static/js/app.js"></script>
+</body>
+</html>
