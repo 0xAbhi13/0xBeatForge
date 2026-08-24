@@ -1,169 +1,441 @@
-# 0xBeatForge — Forge the beat. Layer the sound. Make it hit.
+<div align="center">
 
-Cinematic, interactive beat-by-beat music creation experience by **Abhishek Jadhav (0xAbhi13)**.  
-Start with one beat. Build the whole track — Kick → Snare → Hi-Hat → Perc → Bass → Melody → FX → Full Track → **BANGER**.
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:FF3B30,100:FFB347&height=220&section=header&text=0xBeatForge&fontSize=68&fontColor=ffffff&fontAlignY=38&desc=Forge%20the%20beat.%20Layer%20the%20sound.%20Make%20it%20hit.&descAlignY=58&descSize=18&animation=fadeIn" width="100%"/>
 
-![0xBeatForge](https://img.shields.io/badge/0xBeatForge-Web%20Audio-ff3b30) ![Flask](https://img.shields.io/badge/Flask-3.x-000) ![License](https://img.shields.io/badge/license-MIT-222)
+<br/>
 
----
+<a href="https://github.com/0xAbhi13/0xBeatForge">
+  <img src="https://readme-typing-svg.demolab.com/?lines=%F0%9F%A5%81+Start+with+one+beat...;%F0%9F%8E%9A%EF%B8%8F+Layer+it+live...+it+never+stops;%F0%9F%94%A5+Watch+the+forge+come+alive...;%F0%9F%8E%A7+No+samples.+Pure+synthesis.;%F0%9F%92%A5+Keep+layering+until+it%27s+a+BANGER.&font=JetBrains%20Mono&center=true&width=680&height=45&duration=2600&pause=900&color=FF3B30&vCenter=true&size=22" alt="Typing SVG" />
+</a>
 
-## Concept
+<br/><br/>
 
-**0xBeatForge** is a layer-by-layer web beat creation application.
+[![JavaScript](https://img.shields.io/badge/Vanilla%20JS-ES%20Modules-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+[![Web Audio API](https://img.shields.io/badge/Web%20Audio-API-FF3B30?style=for-the-badge&logo=webaudioapi&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API)
+[![Flask](https://img.shields.io/badge/Flask-3.x-000000?style=for-the-badge&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
+[![SQLite](https://img.shields.io/badge/SQLite-Storage-07405E?style=for-the-badge&logo=sqlite&logoColor=white)](https://www.sqlite.org/)
+[![GSAP](https://img.shields.io/badge/GSAP-3.12.5-88CE02?style=for-the-badge&logo=greensock&logoColor=white)](https://greensock.com/gsap/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-34D399?style=for-the-badge)](LICENSE)
 
-> Add one beat → it loops → add another → both continue together → keep layering until the track becomes a complete composition.
+![Stars](https://img.shields.io/github/stars/0xAbhi13/0xBeatForge?style=for-the-badge&color=fbbf24&logo=github)
+![Forks](https://img.shields.io/github/forks/0xAbhi13/0xBeatForge?style=for-the-badge&color=f472b6&logo=github)
+![Last Commit](https://img.shields.io/github/last-commit/0xAbhi13/0xBeatForge?style=for-the-badge&color=a855f7)
+![PRs Welcome](https://img.shields.io/badge/PRs-welcome-34D399?style=for-the-badge)
 
+<br/>
+
+**Created by Abhishek Jadhav — [@0xAbhi13](https://github.com/0xAbhi13)**
+
+</div>
+
+<img src="https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.gif" width="100%">
+
+<div align="center">
+
+### 📚 Table of Contents
+
+[⚡ Concept](#-concept) • [✨ Features](#-features) • [🥁 Layer Guide](#-layer-guide) • [🧠 How It Works](#-how-it-works) • [🧰 Tech Stack](#-tech-stack) • [🏗️ Architecture](#️-architecture) • [📦 Install](#-running-locally) • [⌨️ Shortcuts](#️-keyboard-shortcuts) • [🎛️ Hook Bank](#️-hook-bank) • [🛣️ Roadmap](#️-future-improvements) • [📄 License](#-license)
+
+</div>
+
+<img src="https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.gif" width="100%">
+
+## ⚡ Concept
+
+**0xBeatForge** is a cinematic, interactive, layer-by-layer web beat creation experience — not a DAW dashboard, an instrument. Add one beat, it loops, add another, both continue together, keep layering until the track becomes a complete composition.
+
+<div align="center">
+
+```text
+> Initializing 0xBeatForge...
+> AudioContext resumed        ✓
+> Scheduler online            ✓
+> Synth voices loaded  (14)   ✓
+> Forge ready. Start with the pulse 🥁
 ```
+
+</div>
+
+```text
 EMPTY
   ↓
-START WITH THE PULSE (Kick)
+START WITH THE PULSE      (Kick)
   ↓
-ADD THE BACKBEAT (Kick + Snare)
+ADD THE BACKBEAT          (Kick + Snare)
   ↓
-ADD MOVEMENT (Hi-Hat)
+ADD MOVEMENT              (Hi-Hat)
   ↓
-GIVE IT WEIGHT (Bass)
+GIVE IT WEIGHT            (Bass)
   ↓
-MAKE IT YOURS (Melody / Hooks)
+MAKE IT YOURS             (Melody / Hooks)
   ↓
 THE FORGE IS ALIVE
   ↓
-BANGER COMPLETE
+BANGER COMPLETE 🔥
 ```
 
-Every layer loops seamlessly via a Web Audio lookahead scheduler; new layers join without glitch. Cinematic prompts guide the user without interrupting.
+Every layer loops seamlessly through a Web Audio lookahead scheduler; new layers join without a glitch, and cinematic prompts guide the user without ever interrupting the flow.
 
----
+<br/>
 
-## Features
+<div align="center">
+<img src="https://raw.githubusercontent.com/Anmol-Baranwal/Cool-GIFs-For-GitHub/main/gifs/pixel-line.gif" width="100%">
+</div>
 
-- **Audio Engine (Web Audio API)**
-  - `AudioContext` after gesture (`latencyHint: 'interactive'`), `Master Gain → BiquadFilter → Delay → Convolver Reverb → Analyser → destination`
-  - Per-layer `GainNode` (volume/mute/solo), `StereoPannerNode` where useful, `AudioBuffer` for noise
-  - Accurate timing: `currentTime` + `lookahead 25ms` + `scheduleAhead 120ms` — not `setInterval` for audio
-  - BPM 60–200 (default 120), 4/4, 16-step, bar/beat tracking, looping, play/pause/stop/reset, master + per-layer volume/mute/solo, filter/delay/space FX, `AnalyserNode fftSize 1024`
+## ✨ Features
 
-- **Synthesized Sounds** (no samples, no external URLs; extend via `/static/audio/drums|percussion|bass|synth|fx`)
-  - Kick: sine sweep 150→42Hz + click | Snare: triangle+noise | Hi-Hat/open: filtered noise | Clap: triple burst | Tom: sine sweep | Bass: sine+triangle lowpass | Synth: detuned saws | FX: bit-crushed sweep
-  - **Hooks (NEW):** Lead (pentatonic saw+sine), Arp (3-note burst), Pad (slow detuned saws), Pluck (karplus-like), Vocal Chop (formant vowel)
+<table>
+<tr>
+<td width="33%" align="center">
 
-- **Sequencer**
-  - 16-step (horizontal rhythm grid) × 14 layers, toggle + drag paint, per-row mute/solo, playhead synced to audio clock
+### 🎚️
+**Web Audio Engine**
+`AudioContext` after user gesture, lookahead scheduler (25ms lookahead / 120ms schedule-ahead) — never `setInterval` for timing.
 
-- **Progressive Layer System**
-  - Rhythm strips, floating labels, animated lines, waveform graphics — not dashboard cards. Each layer color-coded, distinct.
+</td>
+<td width="33%" align="center">
 
-- **Hook Bank**
-  - 8 one-click presets: NEON HOOK, AFTERGLOW, VOCAL CHOP HOOK, NIGHT DRIVE, SUGAR RUSH ARP, DREAM LOOP, EUPHORIA LEAD, MIDNIGHT PLUCK — load BPM + patterns + layers instantly
+### 🔊
+**14 Synthesized Voices**
+Zero samples, zero external URLs — every drum, bass, and hook synthesized live from oscillators and noise buffers.
 
-- **Visualizer (Canvas + AnalyserNode)**
-  - Radial bars (96), circular time-domain waveform, orbiting particles, bottom spectrum — `requestAnimationFrame`, decoupled from audio, intensifies with active layers; kick pulses screen, snare flashes, bass moves blobs
+</td>
+<td width="33%" align="center">
 
-- **Cinematic UI**
-  - GSAP entrance/hero/beat pulses/layer activation/banger reveal, Framer-inspired spatial composition, atmospheric motion, marquee
-  - Keyboard: `Space` play/pause, `↑/↓` BPM, `R` reset, visible focus, ARIA, `prefers-reduced-motion`
+### 🥁
+**16-Step Sequencer**
+14-layer rhythm grid, toggle or drag-paint steps, per-row mute/solo, playhead locked to the audio clock.
 
-- **Save System (Flask + SQLite)**
-  - `data/database.sqlite` (legacy `muse_spark.db` migrated automatically) + `localStorage 0xBeatForge:list` fallback
-  - Stores name, BPM, patterns, layers, volumes, effects, `duration_sec`, `time_label`, `bar_position`, `saved_elapsed`, timestamps
-  - Save with time (capture current bar/beat), Load with search/filter, shelf preview, update/delete — audio works if backend down
+</td>
+</tr>
+<tr>
+<td width="33%" align="center">
 
----
+### 🌈
+**Progressive Layers**
+Rhythm strips, floating labels, animated lines, waveform graphics — color-coded per layer, built as an instrument, not a dashboard.
 
-## Tech Stack
+</td>
+<td width="33%" align="center">
+
+### 🎛️
+**Hook Bank**
+8 one-click presets — instantly load BPM, patterns, and layers for a ready-made hook or drop.
+
+</td>
+<td width="33%" align="center">
+
+### 🌀
+**Live Visualizer**
+Radial bars, circular waveform, orbiting particles, spectrum strip — reacts to kicks, snares, and bass in real time.
+
+</td>
+</tr>
+<tr>
+<td width="33%" align="center">
+
+### 🎬
+**Cinematic UI**
+GSAP entrance, hero, beat pulses, layer activation, and banger-reveal animations with `prefers-reduced-motion` support.
+
+</td>
+<td width="33%" align="center">
+
+### 💾
+**Save System**
+Flask + SQLite persistence with automatic legacy-DB migration, plus a `localStorage` fallback if the backend is down.
+
+</td>
+<td width="33%" align="center">
+
+### ⌨️
+**Full Keyboard Control**
+Play/pause, BPM nudge, reset, visible focus states, and ARIA labeling throughout.
+
+</td>
+</tr>
+</table>
+
+<div align="center">
+
+### 🔒 No API Keys, No AI, No Samples
+
+Every sound in 0xBeatForge is synthesized in the browser via the Web Audio API. **Nothing is uploaded, no external audio assets, no keys required.**
+
+</div>
+
+## 🥁 Layer Guide
+
+<div align="center">
+
+| Layer | Icon | Role |
+|:---:|:---:|:---|
+| Kick | 🥁 | **Start the pulse** |
+| Snare | 🪘 | **Add the backbeat** |
+| Hi-Hat | 🎩 | **Add movement** |
+| Perc | 🔔 | **Add texture** |
+| Bass | 🎸 | **Give it weight** |
+| Melody / Hooks | 🎹 | **Make it yours** |
+| FX | 🌪️ | **Bit-crushed sweeps & drops** |
+| Full Track | 💥 | **The forge is alive — BANGER** |
+
+</div>
+
+> Layers loop independently and combine live — nothing is re-triggered or reset when a new layer joins.
+
+### 🔊 Synthesized Sounds
+
+- **Kick** — sine sweep 150→42Hz + click transient
+- **Snare** — triangle tone + noise burst
+- **Hi-Hat / Open Hat** — filtered noise
+- **Clap** — triple noise burst
+- **Tom** — sine sweep
+- **Bass** — sine + triangle through a lowpass filter
+- **Synth** — detuned saw stack
+- **FX** — bit-crushed sweep
+- **Hooks (NEW)** — Lead (pentatonic saw+sine), Arp (3-note burst), Pad (slow detuned saws), Pluck (Karplus-like), Vocal Chop (formant vowel)
+
+All voices extend via `/static/audio/drums|percussion|bass|synth|fx` — no samples required, no external URLs.
+
+## 🧠 How It Works
+
+```mermaid
+flowchart TD
+    A[🖱️ User Gesture] --> B[🎚️ AudioContext Resumed<br/>interactive latency]
+    B --> C[🥁 16-Step Sequencer<br/>14 layers, drag-paint]
+    C --> D[🔊 Synth Voice Engine<br/>oscillators + noise, no samples]
+    D --> E[🎛️ Mix Graph<br/>Gain → Filter → Delay → Reverb]
+    E --> F[🌀 Analyser + Canvas Visualizer]
+    E --> G[💾 Flask + SQLite Save System]
+
+    style A fill:#0891b2,color:#fff
+    style B fill:#ff3b30,color:#fff
+    style C fill:#ffb347,color:#04222b
+    style D fill:#a855f7,color:#fff
+    style E fill:#f472b6,color:#04222b
+    style F fill:#34d399,color:#04222b
+    style G fill:#0891b2,color:#fff
+```
+
+Timing is driven by a Web Audio lookahead scheduler — never `setInterval` for audio:
+
+```js
+nextNoteTime = ctx.currentTime + 0.05;
+setInterval(scheduler, 25); // lookahead
+// scheduler: while (nextNoteTime < ctx.currentTime + 0.12) scheduleStep(step, nextNoteTime) …
+```
+
+The visual playhead is delayed by `scheduledTime - ctx.currentTime`, so what you see always matches what you hear.
+
+**Audio graph:**
+`[per-layer Gain + Pan] → MasterGain → BiquadFilter → { Analyser → destination, Delay → DelayGain → Analyser, Convolver Reverb → ReverbGain → Analyser }`
+
+## 🧰 Tech Stack
+
+<div align="center">
+
+![JavaScript](https://img.shields.io/badge/-Vanilla%20JS-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Web Audio](https://img.shields.io/badge/-Web%20Audio%20API-FF3B30?style=flat-square&logo=webaudioapi&logoColor=white)
+![GSAP](https://img.shields.io/badge/-GSAP%203.12.5-88CE02?style=flat-square&logo=greensock&logoColor=white)
+![Canvas](https://img.shields.io/badge/-Canvas%20API-E34F26?style=flat-square&logo=html5&logoColor=white)
+![Flask](https://img.shields.io/badge/-Flask-000000?style=flat-square&logo=flask&logoColor=white)
+![Flask--Cors](https://img.shields.io/badge/-Flask--Cors-000000?style=flat-square&logo=flask&logoColor=white)
+![SQLite](https://img.shields.io/badge/-SQLite-07405E?style=flat-square&logo=sqlite&logoColor=white)
+![CSS3](https://img.shields.io/badge/-CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
+![Git](https://img.shields.io/badge/-Git-F05032?style=flat-square&logo=git&logoColor=white)
+
+</div>
 
 | Layer | Tech |
 |-------|------|
 | Frontend | HTML5, CSS3, Vanilla JS (ES modules) — no React/Vue/Next |
-| Audio | Web Audio API (AudioContext, AudioBuffer, GainNode, BiquadFilterNode, DelayNode, StereoPannerNode, AnalyserNode) |
+| Audio | Web Audio API (`AudioContext`, `AudioBuffer`, `GainNode`, `BiquadFilterNode`, `DelayNode`, `StereoPannerNode`, `AnalyserNode`) |
 | Animation | GSAP 3.12.5 (CDN) + CSS |
-| Visuals | Canvas API + AnalyserNode |
+| Visuals | Canvas API + `AnalyserNode` |
 | Backend | Python Flask 3 + Flask-Cors |
 | DB | SQLite |
 | Dev | Git, GitHub |
 
-No API keys, no AI APIs.
+No API keys. No AI APIs.
 
----
+## 🏗️ Architecture
 
-## Architecture
-
-```
+```text
 0xBeatForge/
-├── app.py                 # Flask + SQLite /api/compositions, migrates legacy db
+│
+├── app.py                  # Flask + SQLite /api/compositions, migrates legacy db
 ├── requirements.txt
 ├── README.md
-├── templates/index.html   # SPA — landing, forge area, grid, layers, hooks, about, footer
-├── static/
-│   ├── css/style.css      # cinematic instrument styles
-│   ├── css/responsive.css # mobile/tablet overrides (spec)
-│   ├── js/
-│   │   ├── audio-engine.js # scheduler, 14 synth voices, gains, FX
-│   │   ├── sequencer.js    # 16-step grid
-│   │   ├── layers.js       # strips + prompts START WITH THE PULSE…
-│   │   ├── visualizer.js   # canvas radial + particles
-│   │   ├── hooks.js        # 8 hook presets + applyHook
-│   │   ├── ui.js           # transport, prompts, BANGER check
-│   │   ├── animations.js   # GSAP helpers
-│   │   ├── storage.js      # localStorage + fetch, 0xBeatForge:list + legacy fallback
-│   │   └── app.js          # bootstrap
-│   ├── audio/drums|percussion|bass|synth|fx  # local asset structure (.gitkeep)
-│   └── images/.gitkeep
-└── data/database.sqlite   # auto-created (+ muse_spark.db legacy)
+│
+├── templates/
+│   └── index.html          # SPA — landing, forge area, grid, layers, hooks, about, footer
+│
+└── static/
+    ├── css/
+    │   ├── style.css        # cinematic instrument styles
+    │   └── responsive.css   # mobile/tablet overrides
+    ├── js/
+    │   ├── audio-engine.js  # scheduler, 14 synth voices, gains, FX
+    │   ├── sequencer.js     # 16-step grid
+    │   ├── layers.js        # strips + prompts (START WITH THE PULSE…)
+    │   ├── visualizer.js    # canvas radial + particles
+    │   ├── hooks.js         # 8 hook presets + applyHook
+    │   ├── ui.js             # transport, prompts, BANGER check
+    │   ├── animations.js    # GSAP helpers
+    │   ├── storage.js       # localStorage + fetch, legacy fallback
+    │   └── app.js           # bootstrap
+    ├── audio/drums|percussion|bass|synth|fx   # local asset structure (.gitkeep)
+    └── images/.gitkeep
+
+data/database.sqlite         # auto-created (+ muse_spark.db legacy)
 ```
 
-**Audio graph:** `[per-layer Gain + Pan] → MasterGain → BiquadFilter → {Analyser → dest, Delay → DelayGain → Analyser, Convolver → ReverbGain → Analyser}`
+### 💾 Save System
 
-**Timing:**
-```js
-nextNoteTime = ctx.currentTime + 0.05;
-setInterval(scheduler, 25); // lookahead
-// scheduler: while(nextNoteTime < ctx.currentTime+0.12) scheduleStep(step, nextNoteTime) …
-```
-Visual playhead delayed by `scheduledTime - ctx.currentTime`.
+- Backend: Flask + SQLite (`data/database.sqlite`), with legacy `muse_spark.db` migrated automatically
+- Fallback: `localStorage` key `0xBeatForge:list` if the backend is unreachable — **audio always works even offline**
+- Stores name, BPM, patterns, layers, volumes, effects, `duration_sec`, `time_label`, `bar_position`, `saved_elapsed`, timestamps
+- Save-with-time captures the current bar/beat; Load supports search/filter, shelf preview, update, and delete
 
----
+## 📦 Running Locally
 
-## Running Locally
+<details open>
+<summary><b>🖱️ Click to expand setup steps</b></summary>
+
+<br/>
+
+**1. Enter the project**
 
 ```bash
 cd 0xBeatForge
-pip install -r requirements.txt
-python app.py
-# → http://127.0.0.1:5000
 ```
 
-Windows PowerShell:
+**2. Install dependencies**
+
+```bash
+pip install -r requirements.txt
+```
+
+**3. Run**
+
+```bash
+python app.py
+```
+
+<table>
+<tr><th>macOS / Linux</th><th>Windows PowerShell</th></tr>
+<tr>
+<td>
+
+```bash
+pip install -r requirements.txt
+python app.py
+```
+
+</td>
+<td>
+
 ```powershell
 py -m pip install -r requirements.txt
 py app.py
 ```
 
-No env vars, no keys. If backend down, UI still works via `localStorage`.
+</td>
+</tr>
+</table>
 
----
+Then open **http://127.0.0.1:5000**
 
-## Creator
+> No env vars, no keys. If the backend is down, the UI still works via `localStorage`.
 
-**Project:** 0xBeatForge  
-**Creator:** Abhishek Jadhav (0xAbhi13)  
-**Tagline:** Forge the beat. Layer the sound. Make it hit.  
+</details>
+
+## ▶️ Usage
+
+```text
+1. Launch the app and allow the AudioContext to start on your first click.
+2. 🥁  Start with the pulse — trigger the Kick layer.
+3. 🪘  Add the backbeat with Snare.
+4. 🎩  Add movement with Hi-Hat.
+5. 🎸  Give it weight with Bass.
+6. 🎹  Make it yours — layer in a Melody or Hook preset.
+7. 🎛️  Tweak filter, delay, and reverb from the FX controls.
+8. 💾  Save the composition with its current bar/beat position.
+9. 🔥  Keep layering until the forge declares a BANGER.
+```
+
+## ⌨️ Keyboard Shortcuts
+
+<div align="center">
+
+| Key | Action | Key | Action |
+|:---:|:---|:---:|:---|
+| <kbd>Space</kbd> | Play / Pause | <kbd>↑</kbd> | BPM up |
+| <kbd>↓</kbd> | BPM down | <kbd>R</kbd> | Reset |
+
+</div>
+
+> Visible focus states and ARIA labeling throughout; motion respects `prefers-reduced-motion`.
+
+## 🎛️ Hook Bank
+
+<div align="center">
+
+| Preset | Vibe |
+|:---|:---|
+| **NEON HOOK** | Bright pentatonic lead over a driving beat |
+| **AFTERGLOW** | Slow detuned pad, warm and spacious |
+| **VOCAL CHOP HOOK** | Formant-vowel chops, rhythmic and vocal-like |
+| **NIGHT DRIVE** | Bass-forward, steady mid-tempo groove |
+| **SUGAR RUSH ARP** | Fast 3-note arpeggio bursts |
+| **DREAM LOOP** | Ambient pad + pluck combo |
+| **EUPHORIA LEAD** | Anthemic pentatonic lead |
+| **MIDNIGHT PLUCK** | Karplus-like plucked melody, moody and minimal |
+
+</div>
+
+Each preset loads BPM, step patterns, and layer configuration instantly via `hooks.js → applyHook`.
+
+<div align="center">
+<img src="https://raw.githubusercontent.com/Anmol-Baranwal/Cool-GIFs-For-GitHub/main/gifs/pixel-line.gif" width="100%">
+</div>
+
+## 🛣️ Future Improvements
+
+- [ ] Swing / humanize / velocity + probability per step
+- [ ] Offline WAV export (`OfflineAudioContext`)
+- [ ] MIDI import/export
+- [ ] Sample drag-drop into `/static/audio`
+- [ ] PWA + shareable URL (base64 pattern)
+- [ ] Collaborative jam via WebSocket
+
+<div align="center">
+<img src="https://raw.githubusercontent.com/Anmol-Baranwal/Cool-GIFs-For-GitHub/main/gifs/pixel-line.gif" width="100%">
+</div>
+
+## 👨‍💻 Creator
+
+<div align="center">
+
+### Abhishek Jadhav
+
+Creator of 0xBeatForge — a portfolio-level experimental instrument, not a dashboard.
+
+**Tagline:** Forge the beat. Layer the sound. Make it hit.
 **Alt:** Start with one beat. Build the whole track.
 
-- Hero: `Created by 0xAbhi13`
-- Footer: `0xBeatForge — Built & designed by Abhishek Jadhav (0xAbhi13)`
-- About section in app + README
+[![GitHub](https://img.shields.io/badge/GitHub-%400xAbhi13-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/0xAbhi13)
 
----
+</div>
 
-## Future Improvements
+## 📄 License
 
-- Swing / humanize / velocity + probability per step
-- Offline WAV export (OfflineAudioContext)
-- MIDI import/export, sample drag-drop into `/static/audio`
-- PWA + shareable URL (base64 pattern)
-- Collaborative jam via WebSocket
+Released under the [MIT License](LICENSE).
 
----
+<div align="center">
 
-Built as a portfolio-level experimental instrument — not a dashboard — by **Abhishek Jadhav (0xAbhi13)**.
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:FFB347,100:FF3B30&height=120&section=footer" width="100%"/>
+
+**Made with 🥁 and the Web Audio API.**
+
+</div>
